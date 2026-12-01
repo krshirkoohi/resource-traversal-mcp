@@ -1,28 +1,32 @@
 <img width="1200" height="896" alt="image" src="https://github.com/user-attachments/assets/5970123c-5114-4e28-937c-646da1131106" />
 
-# Resource Traversal MCP — The Universal Web Key
+# Resource Traversal MCP
 
-**Vision:** Transforming static pointers into live cognitive portals.
+AI assistants cannot always read the pages you use in your browser, especially
+when those pages require a login.
+
+Resource Traversal MCP is a TypeScript server that gives an MCP-compatible AI
+assistant a way to retrieve web content and return it as Markdown. It uses a
+local Chromium session that you set up by signing in yourself.
+
+For example, you can ask an assistant to read and summarise a Notion page that
+you have permission to access, without copying the page into the chat.
+
+## Features
+
+- Reads public pages and pages available through your saved browser session.
+- Uses site-specific extractors for services including Notion, Slack and ChatGPT.
+- Provides a general-purpose extractor for other pages.
+- Exposes tools to retrieve a page and check for a local authentication profile.
+
+## Limitations
+
+- Extraction depends on the site’s layout and may break when the site changes.
+- Saved sessions expire and may need a fresh login.
+- Some content, including Google Docs, may not extract reliably.
+- Use the server only with content you are authorised to access.
 
 **Developer:** Kavia Shirkoohi ([shirkoohi.com](https://shirkoohi.com))
-
----
-
-## What It Does
-
-The **Resource Traversal MCP** gives your AI agent "eyes" and "keys" across both the authenticated and public web. In a modern workflow, your **Command Centre (Notion / Notes) provides Structure**, your **Cloud & Repositories provide Data**, and this engine is the **Connective Tissue** that allows AI agents to traverse, read, and reason over private web resources on demand.
-
-Instead of relying on fragile or restricted third-party APIs, it utilizes a **Native Chromium Headless Architecture** to inherit your existing browser sessions. If you can see it in your browser, your AI can now traverse it as a first-class observer.
-
----
-
-## Core Breakthroughs
-
-1. **Unified Auth Layer:** AI inherits your permissions via a local "Master Profile" (`.auth/` folder). No API keys or developer accounts required.
-2. **Native Chromium Stealth:** Uses `--headless=new` with hardware-locked OS encryption (macOS Keychain / Windows DPAPI) to remain undetectable by Cloudflare and bot-protection walls.
-3. **Temporal Navigation:** Specialised scrolling logic for SPAs (Single Page Applications) to capture full multi-turn conversation histories and archived threads, not just the visible viewport.
-4. **Universal Web Traversal:** Verified success across high-friction targets including **Notion, Slack, Discord, Gemini, ChatGPT, Grok, Raindrop.io, and Google Workspace**.
-5. **Intelligent Fallback:** Any arbitrary web link, documentation portal, or article is automatically extracted with navigation menus, sidebars, cookie banners, and popups filtered out.
 
 ---
 
